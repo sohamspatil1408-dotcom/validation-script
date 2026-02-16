@@ -1,52 +1,72 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Simple Form Validation</title>
+    <title>Form Validation</title>
     <style>
+        body {
+            font-family: Arial;
+        }
         .error {
             color: red;
             font-size: 14px;
+        }
+        input {
+            margin-bottom: 5px;
+            padding: 5px;
         }
     </style>
 </head>
 <body>
 
-<h2>Simple Form</h2>
+<h2>Registration Form</h2>
 
-<form id="form">
-    Name:
-    <input type="text" id="USERNAME">
-    <span id="nameError" class="error"></span>
-    <br><br>
+<form id="myForm">
+    Username:<br>
+    <input type="text" id="username">
+    <div id="userError" class="error"></div>
+    <br>
 
-    Email:
-    <input type="text" id="email ID">
-    <span id="emailError" class="error"></span>
-    <br><br>
+    Email ID:<br>
+    <input type="text" id="email">
+    <div id="emailError" class="error"></div>
+    <br>
+
+    Password:<br>
+    <input type="password" id="password">
+    <div id="passError" class="error"></div>
+    <br>
 
     <button type="submit">Submit</button>
 </form>
 
 <script>
-document.getElementById("form").addEventListener("submit", function(event) {
-    event.preventDefault(); // stop form submission
+document.getElementById("myForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent form submission
 
-    let name = document.getElementById("name").value.trim();
+    // Get values
+    let username = document.getElementById("username").value.trim();
     let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
 
-    let nameError = document.getElementById("nameError");
+    // Error elements
+    let userError = document.getElementById("userError");
     let emailError = document.getElementById("emailError");
+    let passError = document.getElementById("passError");
 
-    nameError.innerHTML = "";
+    // Clear previous errors
+    userError.innerHTML = "";
     emailError.innerHTML = "";
+    passError.innerHTML = "";
 
     let valid = true;
 
-    if (name === "") {
-        nameError.innerHTML = "Name is required";
+    // Username validation
+    if (username === "") {
+        userError.innerHTML = "Username is required";
         valid = false;
     }
 
+    // Email validation
     let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
     if (email === "") {
         emailError.innerHTML = "Email is required";
@@ -56,9 +76,16 @@ document.getElementById("form").addEventListener("submit", function(event) {
         valid = false;
     }
 
+    // Password validation
+    if (password.length < 6) {
+        passError.innerHTML = "Password must be at least 6 characters";
+        valid = false;
+    }
+
+    // Success
     if (valid) {
         alert("Form submitted successfully!");
-        document.getElementById("form").reset();
+        document.getElementById("myForm").reset();
     }
 });
 </script>
