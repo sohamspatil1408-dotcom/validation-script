@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Form Validation</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Simple Form</h2>
+
+<form id="form">
+    Name:
+    <input type="text" id="name">
+    <span id="nameError" class="error"></span>
+    <br><br>
+
+    Email:
+    <input type="text" id="email">
+    <span id="emailError" class="error"></span>
+    <br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(event) {
+    event.preventDefault(); // stop form submission
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+
+    let nameError = document.getElementById("nameError");
+    let emailError = document.getElementById("emailError");
+
+    nameError.innerHTML = "";
+    emailError.innerHTML = "";
+
+    let valid = true;
+
+    if (name === "") {
+        nameError.innerHTML = "Name is required";
+        valid = false;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (email === "") {
+        emailError.innerHTML = "Email is required";
+        valid = false;
+    } else if (!emailPattern.test(email)) {
+        emailError.innerHTML = "Enter valid email";
+        valid = false;
+    }
+
+    if (valid) {
+        alert("Form submitted successfully!");
+        document.getElementById("form").reset();
+    }
+});
+</script>
+
+</body>
+</html>
